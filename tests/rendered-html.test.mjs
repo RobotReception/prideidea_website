@@ -1,91 +1,119 @@
 import assert from "node:assert/strict";
-import { access, readFile, readdir } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const developmentPreviewMeta =
-  /<meta(?=[^>]*\bname=["']codex-preview["'])(?=[^>]*\bcontent=["']development["'])[^>]*>/i;
-const templateRoot = new URL("../", import.meta.url);
-const previewRoot = new URL("../app/_sites-preview/", import.meta.url);
+const content = JSON.parse(await readFile(new URL("../app/content/ar.json", import.meta.url), "utf8"));
+const workerUrl = new URL("../dist/server/index.js", import.meta.url);
+const { default: worker } = await import(workerUrl.href);
 
-async function render() {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
-  const { default: worker } = await import(workerUrl.href);
-
+function render(path, lang = "ar") {
+  const localPath = lang === "en" ? `/en${path === "/" ? "" : path}` : path;
   return worker.fetch(
-    new Request("http://localhost/", {
-      headers: { accept: "text/html" },
+    new Request(`http://localhost${localPath}`, {
+      headers: { accept: "text/html", cookie: `pi-lang=${lang === "ar" ? "en" : "ar"}` },
     }),
-    {
-      ASSETS: {
-        fetch: async () => new Response("Not found", { status: 404 }),
-      },
-    },
-    {
-      waitUntil() {},
-      passThroughOnException() {},
-    },
+    { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } },
+    { waitUntil() {}, passThroughOnException() {} },
   );
 }
 
-test("server-renders the starter loading skeleton", async () => {
-  const response = await render();
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
+const routes = [
+  "/", "/about", "/contact", "/faq", "/industries", "/privacy", "/terms",
+  "/security", "/support", "/data-deletion", "/integrations/whatsapp",
+  "/products", "/services", "/success-stories",
+  ...content.products.map(({ slug }) => `/products/${slug}`),
+  ...content.services.map(({ slug }) => `/services/${slug}`),
+];
 
-  const html = await response.text();
-  assert.match(html, developmentPreviewMeta);
-  assert.match(html, /<title>Your site is taking shape<\/title>/i);
-  assert.match(html, /Building your site/);
-  assert.match(html, /Your site is taking shape/);
-  assert.match(
-    html,
-    /Your first version will appear here automatically when it’s ready\./,
-  );
-  assert.doesNotMatch(html, /Codex/);
-  assert.match(html, /react-loading-skeleton/);
-  assert.match(html, /role="status"/);
+test("all public pages render in Arabic and English", async () => {
+  for (const lang of ["ar", "en"]) {
+    for (const route of routes) {
+      const response = await render(route, lang);
+      assert.equal(response.status, 200, `${lang} ${route}`);
+      assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i, `${lang} ${route}`);
+      const html = await response.text();
+      assert.match(html, new RegExp(`<html lang="${lang}"`), `${lang} ${route}`);
+      assert.match(html, /<main id="main-content"/, `${lang} ${route}`);
+      const canonical = `https://prideidea.com${lang === "en" ? "/en" : ""}${route === "/" ? lang === "en" ? "" : "/" : route}`;
+      assert.match(html, new RegExp(`<link rel="canonical" href="${canonical.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`), `${lang} ${route}`);
+      assert.match(html, /hreflang="ar"/i, `${lang} ${route}`);
+      assert.match(html, /hreflang="en"/i, `${lang} ${route}`);
+      assert.doesNotMatch(html, /Internal Server Error/, `${lang} ${route}`);
+    }
+  }
 });
 
-test("keeps the loading skeleton scoped and disposable", async () => {
-  const [preview, css, page, layout, packageJson, files] = await Promise.all([
-    readFile(new URL("SkeletonPreview.tsx", previewRoot), "utf8"),
-    readFile(new URL("preview.css", previewRoot), "utf8"),
-    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../package.json", import.meta.url), "utf8"),
-    readdir(previewRoot),
-  ]);
+test("public language routes expose structured data and consistent navigation", async () => {
+  const html = await (await render("/products/darai", "en")).text();
+  assert.match(html, /href="\/en\/contact"/);
+  assert.match(html, /href="\/en\/products"/);
+  const scripts = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)];
+  assert.equal(scripts.length, 1);
+  const graph = JSON.parse(scripts[0][1])["@graph"];
+  assert.ok(graph.some((item) => item["@type"] === "Organization" && item.identifier.value === "1009422"));
+  assert.ok(graph.some((item) => item["@type"] === "BreadcrumbList"));
+  assert.ok(graph.some((item) => item["@type"] === "SoftwareApplication" && item.name === "DarAI"));
 
-  assert.deepEqual(files.sort(), ["SkeletonPreview.tsx", "preview.css"]);
-  assert.match(preview, /from "react-loading-skeleton"/);
-  assert.match(preview, /baseColor="#eceae7"/);
-  assert.match(preview, /highlightColor="#f9f8f6"/);
-  assert.match(preview, /duration=\{2\.8\}/);
-  assert.match(preview, /sites-skeleton-search-placeholder/);
-  assert.match(packageJson, /"react-loading-skeleton": "3\.5\.0"/);
+  const redirect = await render("/ar/about");
+  assert.equal(redirect.status, 308);
+  assert.equal(new URL(redirect.headers.get("location")).pathname, "/about");
+});
 
-  const shellIndex = preview.indexOf('className="sites-skeleton-shell"');
-  const statusIndex = preview.indexOf('className="sites-skeleton-status"');
-  assert.ok(shellIndex >= 0 && statusIndex > shellIndex);
-  assert.match(css, /position:\s*fixed/);
-  assert.match(css, /inset:\s*0/);
-  assert.match(css, /opacity:\s*0\.52/);
-  assert.match(css, /prefers-reduced-motion:\s*reduce/);
-  assert.doesNotMatch(css, /#020617|canvas|pets|progress/i);
-  assert.doesNotMatch(
-    preview,
-    /loading-spinner|status-mark|status-progress|canvas|cookie|random/i,
-  );
+test("sitemap and robots expose each public language URL", async () => {
+  const sitemapResponse = await render("/sitemap.xml");
+  assert.equal(sitemapResponse.status, 200);
+  const sitemap = await sitemapResponse.text();
+  assert.match(sitemap, /<loc>https:\/\/prideidea\.com\/products\/darai<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/prideidea\.com\/en\/products\/darai<\/loc>/);
+  assert.match(sitemap, /hreflang="en" href="https:\/\/prideidea\.com\/en\/products\/darai"/);
+  assert.equal((sitemap.match(/<loc>/g) || []).length, routes.length * 2);
 
-  assert.match(page, /export const metadata:\s*Metadata/);
-  assert.match(page, /"codex-preview": "development"/);
-  assert.match(page, /<SkeletonPreview \/>/);
-  assert.match(layout, /title:\s*"Starter Project"/);
-  assert.doesNotMatch(layout, /codex-preview|_sites-preview|themeColor|\bViewport\b/);
-  assert.doesNotMatch(css, /(^|\s)(html|body)\s*\{/m);
+  const robotsResponse = await render("/robots.txt");
+  assert.equal(robotsResponse.status, 200);
+  const robots = await robotsResponse.text();
+  assert.match(robots, /Allow: \/\s/);
+  assert.match(robots, /Sitemap: https:\/\/prideidea\.com\/sitemap\.xml/);
+});
 
-  await assert.rejects(
-    access(new URL("public/_sites-preview", templateRoot)),
-  );
+test("query variants point to a clean canonical URL and missing products are not indexable", async () => {
+  const queryHtml = await (await render("/about?utm_source=campaign", "en")).text();
+  assert.match(queryHtml, /<link rel="canonical" href="https:\/\/prideidea\.com\/en\/about"/);
+  assert.doesNotMatch(queryHtml, /<link rel="canonical"[^>]*utm_source/);
+
+  const missing = await render("/products/does-not-exist", "en");
+  assert.equal(missing.status, 404);
+  const missingHtml = await missing.text();
+  assert.match(missingHtml, /<meta[^>]*(?:name="robots"[^>]*content="noindex"|content="noindex"[^>]*name="robots")/);
+  assert.doesNotMatch(missingHtml, /<meta name="robots" content="index/);
+});
+
+test("contact page offers both WhatsApp numbers and explains final sending", async () => {
+  const response = await render("/contact");
+  const html = await response.text();
+  assert.match(html, /967775451608/);
+  assert.match(html, /967773989264/);
+  assert.match(html, /افتح الرسالة في واتساب/);
+  assert.match(html, /اضغط إرسال داخل واتساب/);
+});
+
+test("legal pages show verified operator details and current practices in both languages", async () => {
+  for (const lang of ["ar", "en"]) {
+    for (const route of ["/privacy", "/terms"]) {
+      const html = await (await render(route, lang)).text();
+      assert.match(html, /1009422/, `${lang} ${route}`);
+      assert.match(html, /20006300/, `${lang} ${route}`);
+      assert.match(html, /Google/, `${lang} ${route}`);
+      assert.match(html, /OpenAI/, `${lang} ${route}`);
+      assert.doesNotMatch(html, /مسودة للمراجعة والاعتماد|Draft for review and approval|noindex/, `${lang} ${route}`);
+    }
+    const privacy = await (await render("/privacy", lang)).text();
+    assert.match(privacy, /Contabo/);
+    assert.match(privacy, /24/);
+    assert.match(privacy, lang === "ar" ? /النسخ الاحتياطية/ : /backups/);
+    const deletion = await (await render("/data-deletion", lang)).text();
+    assert.match(deletion, /mailto:pridea2025@gmail.com\?subject=/);
+    assert.match(deletion, /tel:\+967775451608/);
+    assert.match(deletion, /tel:\+967773989264/);
+    assert.match(deletion, lang === "ar" ? /لا يعني.*الحذف اكتمل/ : /does not mean.*deletion completed/);
+  }
 });

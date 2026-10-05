@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteName": "Pride Idea",
-    "description": "Arabic-first enterprise AI solutions from Sana'a.",
+    "description": "Pride Idea builds enterprise AI in Yemen: Arabic assistants, workflow automation, systems integration and DarAI customer communication software.",
     "ogLocale": "en_US",
     "keywords": ["artificial intelligence", "enterprise solutions", "AI", "enterprise", "DarAI", "Pride Idea", "Yemen"]
   },
@@ -27,6 +27,7 @@
     "allProducts": "All products"
   },
   "nav": [
+    { "href": "/", "label": "Home" },
     { "href": "/about", "label": "About" },
     { "href": "/services", "label": "Services" },
     { "href": "/products", "label": "Products" },
@@ -50,9 +51,9 @@
   },
   "home": {
     "meta": {
-      "title": "Pride Idea",
-      "description": "Arabic-first enterprise AI. We turn your organization's challenges into intelligent systems that work for you.",
-      "ogDescription": "Enterprise AI solutions from Sana'a."
+      "title": "Pride Idea | Enterprise AI Solutions in Yemen",
+      "description": "Arabic AI assistants, workflow automation, systems integration and DarAI customer conversations. Enterprise solutions built by Pride Idea in Sana’a, Yemen.",
+      "ogDescription": "Enterprise AI in Yemen: Arabic assistants, automation and DarAI customer communication."
     },
     "hero": {
       "badge": "Pride Idea Artificial Intelligence Systems",
@@ -61,15 +62,22 @@
       "lead": "We turn your organization's challenges into intelligent systems that work for you. We build digital assistants, automate workflows and connect your systems, so your organization runs faster and more accurately.",
       "primaryCta": "Talk to an expert",
       "secondaryCta": "Explore our services",
-      "proof": ["Arabic first", "Made in Sana'a", "Enterprise grade"]
+      "proof": ["Arabic first", "Made in Sana'a", "Enterprise grade"],
+      "highlightsLabel": "Pride Idea solutions for your organization",
+      "highlights": [
+        { "title": "Arabic-speaking assistants", "text": "Help your team find information and complete tasks." },
+        { "title": "Workflow automation", "text": "Reduce repetitive work and free your team for what matters." },
+        { "title": "Connected systems", "text": "Bring your tools together in a smoother workflow." }
+      ]
     },
     "about": {
       "eyebrow": "About us in brief",
       "title": "Your partner in the shift to intelligent operations",
       "text": "Pride Idea Artificial Intelligence Systems is a Yemeni technology company based in Sana'a. We develop Arabic-first enterprise AI solutions that help organizations move from fragmented manual work to intelligent operations driven by data and automation.",
-      "link": "Get to know us"
+      "link": "Get to know us",
+      "visualLabel": "AI network artwork connecting organizational knowledge and systems"
     },
-    "services": { "eyebrow": "Services", "title": "What we offer your organization" },
+    "services": { "eyebrow": "Services", "title": "What we offer your organization", "description": "From idea to operation, we help turn everyday challenges into intelligent solutions your team can use and grow." },
     "products": {
       "eyebrow": "Product portfolio",
       "title": "Products ready to deploy",
@@ -90,17 +98,16 @@
     "mottoAria": "Pride Idea motto"
   },
   "about": {
-    "meta": { "title": "About us", "description": "Learn about the story, vision and mission of Pride Idea Artificial Intelligence Systems in Sana'a.", "ogDescription": "Pride Idea Artificial Intelligence Systems, Sana'a." },
+    "meta": { "title": "About us", "description": "Learn about the story, vision, mission and values of Pride Idea Artificial Intelligence Systems in Sana'a.", "ogDescription": "Pride Idea Artificial Intelligence Systems, Sana'a." },
     "eyebrow": "About us",
     "title": "A future built intelligently, inspired by pride",
     "description": "We believe AI is not a technical luxury but a practical tool that changes how organizations work and serve their customers.",
     "story": {
       "title": "Our story",
       "paragraphs": [
-        "Pride Idea Artificial Intelligence Systems started in Sana'a in 2023 and was officially founded in January 2024, driven by the conviction that Arab organizations deserve AI solutions that understand their language, environment and needs.",
+        "The idea for Pride Idea Artificial Intelligence Systems began in Sana'a in 2023, and its trade name was registered on December 28, 2024. It grew from the conviction that Arab organizations deserve AI solutions that understand their language, environment and needs.",
         "We began with a simple question: why do customer messages get lost, the same questions repeat, and procedures stay manual even though the technology exists? From that question we built digital assistants and intelligent platforms now running at organizations in the education and finance sectors."
-      ],
-      "note": "[License number and date, and the \"first licensed Yemeni company\" claim once the official document is attached.]"
+      ]
     },
     "vision": { "title": "Our vision", "text": "To be among the leading companies in Yemen and the region delivering Arabic enterprise AI solutions that are ready to run and scale." },
     "mission": { "title": "Our mission", "text": "To harness AI and automation to improve how organizations work, turning their internal knowledge into digital assistants that deliver faster, more accurate service." },
@@ -118,16 +125,12 @@
     "leadership": {
       "title": "Leadership",
       "name": "Mohammed Al-Shaibali — Founder & CEO",
-      "bio": "Leads the company's vision, strategy and product development, and oversees large language model and retrieval-augmented generation (RAG) solutions and enterprise partnerships. Active in spreading AI literacy through training programs and university clubs.",
-      "note": "[Profile photo + LinkedIn link]",
-      "team": "[Other team members, if you wish to feature them.]"
+      "bio": "Leads the company's vision, strategy and product development, and oversees large language model and retrieval-augmented generation (RAG) solutions and enterprise partnerships. Active in spreading AI literacy through training programs and university clubs."
     },
     "capacity": {
       "title": "We build people as we build systems",
       "text": "We believe intelligent transformation starts with people. That is why we help train students and employees in AI and support specialized university clubs.",
       "items": [
-        "[About 670] participants in our training programs.",
-        "Helped found the AI club at Al-Razi University, benefiting [about 359] students.",
         "Founded the Nahj AI club in 2023."
       ]
     },
@@ -137,12 +140,19 @@
     "meta": { "title": "Contact us", "description": "Contact Pride Idea to discuss your organization's needs and the right AI solutions.", "ogDescription": "Let's talk about your organization and its needs." },
     "eyebrow": "Contact us",
     "title": "Let's talk about your organization",
-    "description": "Tell us about the challenge you face, and one of our experts will get back to you within [one business day].",
+    "description": "Tell us about your organization's needs, or contact us about support, billing and privacy.",
     "infoTitle": "Contact details",
     "infoText": "We'd be glad to learn about your organization's needs.",
+    "infoKicker": "Get in touch",
+    "phoneLabel": "Call us",
+    "emailLabel": "Email",
+    "locationLabel": "Our location",
     "whatsapp": "WhatsApp"
   },
   "contactForm": {
+    "formKicker": "Start here",
+    "formTitle": "Tell us about your project",
+    "formIntro": "Share a few details so we can understand your needs and discuss the right solution.",
     "name": "Full name",
     "namePlaceholder": "Your name",
     "organization": "Organization",
@@ -159,13 +169,14 @@
     "interest": "Area of interest",
     "interestPlaceholder": "Select an area of interest",
     "interests": ["Service", "Product", "Training", "Partnership"],
+    "recipient": "Send to WhatsApp number",
     "message": "Your message",
     "messagePlaceholder": "Tell us about the challenge you face",
-    "submit": "Send request",
+    "submit": "Open message in WhatsApp",
+    "submitNote": "WhatsApp will open with a prepared message. Review it and press Send there to complete your request.",
     "error": "Please check the required fields and make sure the email and phone number are valid, then try again.",
-    "success": "We've prepared your request in your email app. Review it and send it to complete the request. If the app didn't open, email us directly at {email}.",
-    "mailSubject": "Contact request from {name} — {organization}",
-    "mailMessageLabel": "Message:"
+    "messageTitle": "Contact request from {name} — {organization}",
+    "messageLabel": "Message:"
   },
   "faqPage": {
     "meta": { "title": "FAQ", "description": "Answers to organizations' questions about Pride Idea's AI solutions.", "ogDescription": "Answers to your questions about Pride Idea's services and products." },
@@ -181,52 +192,40 @@
     "columns": ["Sector", "Challenge", "How we help", "Recommended solutions"],
     "cta": { "title": "Don't see your sector?", "button": "Tell us what you need" }
   },
-  "privacyPage": {
-    "meta": { "title": "Privacy policy", "description": "Pride Idea privacy policy.", "ogDescription": "Pride Idea privacy policy." },
-    "eyebrow": "Privacy & terms",
-    "title": "Privacy policy",
-    "note": "[The approved legal privacy policy text will be added before launch.]"
-  },
-  "termsPage": {
-    "meta": { "title": "Terms of use", "description": "Terms of use for the Pride Idea website.", "ogDescription": "Terms of use for the Pride Idea website." },
-    "eyebrow": "Privacy & terms",
-    "title": "Terms of use",
-    "note": "[The approved legal terms of use will be added before launch.]"
-  },
   "storiesPage": {
     "meta": { "title": "Success stories", "description": "Results we are proud of from Pride Idea's enterprise AI solutions.", "ogDescription": "We measure success by what actually changes for our clients." },
     "eyebrow": "Success stories",
-    "title": "Results we are proud of",
-    "description": "We measure success by what actually changes for our clients.",
-    "labels": { "client": "Client:", "challenge": "Challenge:", "solution": "Solution:", "results": "Results:", "resultsHeading": "Results" },
+    "title": "Success stories backed by operating data",
+    "description": "Real deployments showing how our solutions support broader, more organized communication, with figures from operational dashboards.",
+    "labels": { "client": "Client:", "challenge": "Challenge:", "solution": "Solution:", "results": "Figures from:", "resultsHeading": "Results in numbers" },
     "stories": [
       {
         "sector": "Education & universities",
         "title": "Waddah Al-Razi — Al-Razi University",
         "note": "",
         "client": "Al-Razi University, a higher education institution.",
-        "challenge": "Thousands of inquiries from students and visitors across multiple channels, especially during registration periods, with a small team to respond.",
-        "solution": "We built \"Waddah\", an intelligent assistant that knows the university's regulations and services and serves students and visitors on WhatsApp, Facebook, Instagram and the website. It answers academic questions, guides students through registration and welcomes visitors digitally.",
-        "results": ["[More than 5,000] conversations.", "[Around 65%] improvement in response efficiency.", "Round-the-clock service across [five] channels."],
-        "resultsText": "",
-        "quote": "[A quote from a university official, once obtained.]"
+        "challenge": "Students and visitors contact the university through several platforms, creating a need to organize conversations and make information about university services easier to reach.",
+        "solution": "We developed Waddah Al-Razi as an AI assistant that connects communication channels in one system, answers questions about university services and procedures, and guides people through inquiries and registration.",
+        "results": ["18,966 contacts recorded in the operations dashboard.", "463,749 messages recorded across communication channels.", "5 channels added to the system for communicating with users."],
+        "resultsText": "Al-Razi system analytics dashboard, October 5, 2026. Figures are cumulative as of the screenshot date.",
+        "quote": ""
       },
       {
-        "sector": "",
-        "title": "A financial institution",
-        "note": "[To be published after the client approves being named and the project status is confirmed: pilot or completed.]",
-        "client": "[Institution name or a general description: \"a Yemeni banking institution\"].",
-        "challenge": "[...]",
-        "solution": "[...]",
-        "results": [],
-        "resultsText": "[...]",
+        "sector": "Banking",
+        "title": "More organized customer communication — Al-Qasimi Bank",
+        "note": "",
+        "client": "Al-Qasimi Bank.",
+        "challenge": "Customer conversations arrive through multiple channels, creating a need for a clear, organized way to follow up.",
+        "solution": "Bringing communication channels into one experience helps the bank manage inquiries and follow up on messages in one place.",
+        "results": ["Approximately 5,000 customers within the service's reach.", "More than 90,300 messages across communication channels.", "3 channels for customer communication."],
+        "resultsText": "",
         "quote": ""
       }
     ],
     "cta": { "title": "Want to be our next success story?", "button": "Talk to an expert" }
   },
   "productsPage": {
-    "meta": { "title": "Our products", "description": "Ready-to-deploy AI products from Pride Idea for Arab organizations.", "ogDescription": "Pride Idea's product portfolio for Arab organizations." },
+    "meta": { "title": "Enterprise AI Products", "description": "Explore DarAI for customer conversations, PrideScreen for compliance screening, PridePass for remote identity verification and Smart Invitations.", "ogDescription": "Pride Idea products for customer communication, compliance and identity verification." },
     "eyebrow": "Pride Idea portfolio",
     "title": "Intelligent products, ready to deploy",
     "description": "We have built products that solve recurring challenges for organizations. Each can be customized, connected to your systems and deployed the way that suits you.",
@@ -243,12 +242,10 @@
     "integrations": "Integrations",
     "security": "Security",
     "deployment": "Deployment options",
-    "pricingLabel": "Plans:",
-    "pricingNote": "Shown once final pricing is approved, or a \"Request a quote\" button.",
     "audience": "Who it's for"
   },
   "servicesPage": {
-    "meta": { "title": "Our services", "description": "Pride Idea services in enterprise AI, process automation, integration, custom solutions and training.", "ogDescription": "Pride Idea enterprise AI services." },
+    "meta": { "title": "Enterprise AI and Automation Services", "description": "Pride Idea helps organizations with Arabic AI assistants, workflow automation, systems integration, custom solutions and team training in Yemen.", "ogDescription": "Enterprise AI and automation services for Arabic-speaking organizations." },
     "eyebrow": "Pride Idea services",
     "title": "Services that move your organization to intelligent operations",
     "description": "Whether you are starting your AI journey or looking to solve a specific problem, we stay with you from diagnosis to deployment.",
@@ -286,7 +283,7 @@
       "features": ["Unified inbox: text, images, voice notes and files in one interface.", "Smart replies: understands customer intent and conversation context, and suggests replies to agents.", "Knowledge base: upload your documents so the assistant answers from them accurately.", "Team management: conversation routing, role-based permissions and per-agent performance tracking.", "Unified customer profile: a complete history for every customer across all channels.", "Automation: rules that trigger actions and call your systems automatically.", "Menus and buttons: interactive menus linked to your services and data.", "Reports: response times, open and closed conversations, and the most frequent questions."],
       "channels": "WhatsApp Business · Facebook Messenger · Instagram · Website chat · Custom channels via API",
       "integrations": "CRM systems · ERP systems · University systems · Financial systems · Webhooks",
-      "security": "Full data isolation for every organization, role-based permissions, encrypted connections and an audit log of every operation.",
+      "security": "Logical tenant separation, authentication, role-based permissions, monitoring and operational logs. Encryption and backup coverage vary by data path; see the security page for details.",
       "deployment": "Cloud · On your servers · Sovereign deployment with full data control",
       "cta": "Request a demo",
       "ctaTitle": "Never lose a customer again."
@@ -428,6 +425,6 @@
     { "q": "Can your solutions connect to our existing systems?", "a": "Yes. We connect to CRM, ERP, financial systems and databases through APIs." },
     { "q": "Does the digital assistant replace employees?", "a": "No. It handles repetitive questions and hands complex cases to the right employee with the full conversation context." },
     { "q": "How long does implementation take?", "a": "It depends on the scope and the integrations required. We set an accurate timeline after the discovery session." },
-    { "q": "Do you offer a trial before purchase?", "a": "Yes, we offer a demo [and a trial period for some products]." }
+    { "q": "Do you offer a trial before purchase?", "a": "Yes. You can request a demo to explore the right solution for your organization." }
   ]
 }

@@ -2,7 +2,10 @@
   "phone": "+967 775 451 608",
   "phoneHref": "tel:+967775451608",
   "whatsappHref": "https://wa.me/967775451608",
-  "email": "info@prideidea.com",
+  "secondaryPhone": "+967 773 989 264",
+  "secondaryPhoneHref": "tel:+967773989264",
+  "secondaryWhatsappHref": "https://wa.me/967773989264",
+  "email": "pridea2025@gmail.com",
   "handle": "pridea2025",
   "siteUrl": "https://prideidea.com"
 }

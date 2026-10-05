@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
+import Link from "./LocalizedLink";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import type { Dictionary } from "../content";
-import { LANG_COOKIE, type Lang } from "../content/lang";
+import { localizedPath, unlocalizedPath, type Lang } from "../content/lang";
 
 type HeaderText = Pick<Dictionary, "ui" | "nav">;
 
@@ -23,10 +23,11 @@ function ThemeToggle({ label }: { label: string }) {
 function LanguageToggle({ lang, ui }: { lang: Lang; ui: Dictionary["ui"] }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+  const pathname = usePathname();
   const toggle = () => {
     const next: Lang = lang === "ar" ? "en" : "ar";
-    document.cookie = `${LANG_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
-    startTransition(() => router.refresh());
+    const destination = localizedPath(unlocalizedPath(pathname || "/"), next);
+    startTransition(() => router.push(`${destination}${window.location.search}${window.location.hash}`));
   };
   return <button className="pi-icon-toggle pi-lang-toggle" type="button" onClick={toggle} disabled={pending} aria-label={ui.languageSwitchAria} title={ui.languageSwitch} lang={lang === "ar" ? "en" : "ar"}>
     {ui.languageSwitchShort}
@@ -60,7 +61,7 @@ export function SiteHeader({ t, lang }: { t: HeaderText; lang: Lang }) {
           <span /><span />
         </button>
         <nav id="pi-navigation" className={`pi-nav${open ? " is-open" : ""}`} aria-label={t.ui.mainNav}>
-          {t.nav.map(({ href, label }) => <Link key={href} href={href} onClick={() => setOpen(false)} aria-current={pathname === href || pathname?.startsWith(`${href}/`) ? "page" : undefined}>{label}</Link>)}
+          {t.nav.map(({ href, label }) => <Link key={href} href={href} onClick={() => setOpen(false)} aria-current={unlocalizedPath(pathname || "/") === href || unlocalizedPath(pathname || "/").startsWith(`${href}/`) ? "page" : undefined}>{label}</Link>)}
           <Link className="pi-button pi-button-small" href="/contact" onClick={() => setOpen(false)}>{t.ui.talkToExpert}</Link>
         </nav>
         <LanguageToggle lang={lang} ui={t.ui} />

@@ -6,9 +6,9 @@ export const generateMetadata = () => pageMetadata((t) => t.storiesPage.meta);
 export default async function SuccessStoriesPage() {
   const { t: { storiesPage: page } } = await getContent();
   const { labels } = page;
-  return <PageFrame><main id="main-content"><PageIntro eyebrow={page.eyebrow} title={page.title} description={page.description} />
-    <section className="pi-page-body"><div className="pi-wrap">
-      {page.stories.map((story, index) => <article className={`pi-content-section${index % 2 ? " is-soft" : ""}`} key={story.title}>
+  return <PageFrame><main id="main-content" className="pi-inner-page"><PageIntro eyebrow={page.eyebrow} title={page.title} description={page.description} />
+    <section className="pi-page-body pi-section"><div className="pi-wrap">
+      {page.stories.map((story) => <article className="pi-inner-panel pi-story-panel" key={story.title}>
         {story.sector && <p className="pi-eyebrow">{story.sector}</p>}
         <h2>{story.title}</h2>
         {story.note && <PolicyNote text={story.note} />}

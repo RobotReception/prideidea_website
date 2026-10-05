@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
+import { headers } from "next/headers";
 import ar from "./ar.json";
 import en from "./en.json";
 import site from "./site.json";
-import { LANG_COOKIE, type Lang } from "./lang";
+import { type Lang } from "./lang";
+import { buildPageMetadata, type PageMeta } from "./seo";
 
 export { fill } from "./lang";
 
@@ -17,7 +18,7 @@ const dictionaries: Record<Lang, Dictionary> = { ar, en };
 export { site };
 
 export async function getLang(): Promise<Lang> {
-  return (await cookies()).get(LANG_COOKIE)?.value === "en" ? "en" : "ar";
+  return (await headers()).get("x-pi-lang") === "en" ? "en" : "ar";
 }
 
 export async function getContent() {
@@ -25,14 +26,11 @@ export async function getContent() {
   return { lang, dir: lang === "ar" ? "rtl" : "ltr", t: dictionaries[lang] } as const;
 }
 
-type PageMeta = { title: string; description: string; ogDescription: string };
-
 export async function pageMetadata(pick: (t: Dictionary) => PageMeta, options: { absoluteTitle?: boolean } = {}): Promise<Metadata> {
-  const { t } = await getContent();
+  const { t, lang } = await getContent();
   const meta = pick(t);
-  return {
-    title: options.absoluteTitle ? { absolute: meta.title } : meta.title,
-    description: meta.description,
-    openGraph: { title: meta.title, description: meta.ogDescription, locale: t.meta.ogLocale, type: "website" },
-  };
+  return buildPageMetadata(meta, {
+    path: (await headers()).get("x-pi-path") || "/", lang,
+    siteName: t.meta.siteName, locale: t.meta.ogLocale, ...options,
+  });
 }

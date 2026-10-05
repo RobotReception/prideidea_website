@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "./site/LocalizedLink";
 import { getContent } from "./content";
 import { PageFrame } from "./site/shared";
 
