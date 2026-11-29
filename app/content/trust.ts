@@ -124,8 +124,8 @@ export const trustContent: Record<TrustKey, TrustContent> = {
       ],
       "paragraphs": [
         [
-          "يمكنك طلب الوصول إلى بياناتك أو تصحيحها أو الاستفسار عن تصديرها أو حذفها عبر pridea2025@gmail.com أو الرقمين ‎+967 775 451 608 و‎+967 773 989 264. اذكر المؤسسة وبريد الحساب ونوع الطلب. قد نطلب معلومات إضافية للتحقق من الهوية والصلاحية.",
-          "You can request access or correction, inquire about export, or request deletion through pridea2025@gmail.com or +967 775 451 608 and +967 773 989 264. Include the organization, account email and request type. Additional information may be needed to verify identity and authority."
+          "يمكنك طلب الوصول إلى بياناتك أو تصحيحها أو الاستفسار عن تصديرها أو حذفها عبر support@prideidea.com أو الرقمين ‎+967 775 451 608 و‎+967 773 989 264. اذكر المؤسسة وبريد الحساب ونوع الطلب. قد نطلب معلومات إضافية للتحقق من الهوية والصلاحية.",
+          "You can request access or correction, inquire about export, or request deletion through support@prideidea.com or +967 775 451 608 and +967 773 989 264. Include the organization, account email and request type. Additional information may be needed to verify identity and authority."
         ],
         [
           "نستهدف تنفيذ طلبات الحذف من البيئة التشغيلية خلال 24 ساعة بعد اكتمال التحقق وتحديد النطاق. تتطلب البيانات في النسخ الاحتياطية أو لدى الجهات الخارجية معالجة بحسب بيئتها، وقد تختلف المدة عند وجود حاجة تقنية أو التزام قانوني؛ وتُوضح هذه الحالات عند متابعة الطلب. تجد خطوات الطلب في صفحة «حذف البيانات».",
@@ -168,8 +168,8 @@ export const trustContent: Record<TrustKey, TrustContent> = {
       ],
       "paragraphs": [
         [
-          "نحدّث هذه السياسة عند تغيير الخدمة أو طريقة معالجة المعلومات، ويظهر تاريخ التحديث في أعلى الصفحة. للاستفسارات المتعلقة بالخصوصية، تواصل معنا عبر الوسائل الموضحة أدناه. عنوان التواصل: صنعاء، الجمهورية اليمنية.",
-          "This policy is updated when the service or information-processing practices change. The update date appears at the top of the page. Use the contact details below for privacy inquiries. Contact location: Sana’a, Republic of Yemen."
+          "نحدّث هذه السياسة عند تغيير الخدمة أو طريقة معالجة المعلومات، ويظهر تاريخ التحديث في أعلى الصفحة. للاستفسارات المتعلقة بالخصوصية، تواصل معنا عبر الوسائل الموضحة أدناه. عنوان التواصل: شارع حدة، جولة الكميم، أمام دبي للألعاب، صنعاء.",
+          "This policy is updated when the service or information-processing practices change. The update date appears at the top of the page. Use the contact details below for privacy inquiries. Contact location: Hadda Street, Al-Kumaim Roundabout, opposite Dubai Games, Sana'a."
         ]
       ]
     }
@@ -181,7 +181,7 @@ export const trustContent: Record<TrustKey, TrustContent> = {
     "Terms of service"
   ],
   "description": [
-    "شروط استخدام موقع PRIDEA ومنصة داري ومسؤوليات المؤسسة ومزود الخدمة.",
+    "شروط استخدام موقع برايد آيديا ومنصة داري، ومسؤوليات المؤسسة ومزود الخدمة، والاشتراكات والتكاملات والبيانات والدعم.",
     "Terms for using the PRIDEA website and DarAI, and the responsibilities of customers and the provider."
   ],
   "sections": [
@@ -341,8 +341,8 @@ export const trustContent: Record<TrustKey, TrustContent> = {
     "Data deletion requests"
   ],
   "description": [
-    "كيفية تقديم طلب حذف بيانات داري، والتحقق منه، ونطاق التنفيذ.",
-    "How to request deletion of DarAI data, verification steps and execution scope."
+    "خطوات تقديم طلب حذف بيانات داري، والتحقق من الهوية والصلاحية، ونطاق التنفيذ والنسخ الاحتياطية والمدة المستهدفة.",
+    "How to request deletion of DarAI data, verify identity and authority, define scope, handle backups and understand target timing."
   ],
   "sections": [
     {
@@ -352,8 +352,8 @@ export const trustContent: Record<TrustKey, TrustContent> = {
       ],
       "paragraphs": [
         [
-          "أرسل إلى pridea2025@gmail.com رسالة بعنوان «طلب حذف بيانات داري»، أو تواصل عبر واتساب على ‎+967 775 451 608 أو ‎+967 773 989 264. اذكر اسم المؤسسة وبريد الحساب، وصفة مقدم الطلب، والبيانات أو الحسابات أو القنوات المطلوب حذف بياناتها. لا ترسل كلمات مرور أو رموز وصول أو صورة هوية في الرسالة الأولية.",
-          "Email pridea2025@gmail.com with the subject “DarAI data deletion request”, or contact us on WhatsApp at +967 775 451 608 or +967 773 989 264. Include the organization, account email, your authority and the data, accounts or channels covered by the request. Do not send passwords, access tokens or identity documents in the initial message."
+          "أرسل إلى support@prideidea.com رسالة بعنوان «طلب حذف بيانات داري»، أو تواصل عبر واتساب على ‎+967 775 451 608 أو ‎+967 773 989 264. اذكر اسم المؤسسة وبريد الحساب، وصفة مقدم الطلب، والبيانات أو الحسابات أو القنوات المطلوب حذف بياناتها. لا ترسل كلمات مرور أو رموز وصول أو صورة هوية في الرسالة الأولية.",
+          "Email support@prideidea.com with the subject “DarAI data deletion request”, or contact us on WhatsApp at +967 775 451 608 or +967 773 989 264. Include the organization, account email, your authority and the data, accounts or channels covered by the request. Do not send passwords, access tokens or identity documents in the initial message."
         ]
       ]
     },
@@ -412,7 +412,7 @@ export const trustContent: Record<TrustKey, TrustContent> = {
   ]
 },
   security: {
-    title: ["الأمان وحماية البيانات", "Security and data protection"], description: ["الضوابط الحالية في داري، بنطاق واضح يعكس ما تم إثباته.", "Current DarAI controls, with a clear scope reflecting established capabilities."],
+    title: ["الأمان وحماية البيانات", "Security and data protection"], description: ["نظرة واضحة على المصادقة والصلاحيات وفصل المؤسسات والمراقبة والنسخ الاحتياطية والتشفير ضمن منصة داري.", "A clear overview of authentication, permissions, tenant separation, monitoring, backups and encryption across the DarAI platform."],
     sections: [
       { title: ["المصادقة والتحكم في الوصول", "Authentication and access controls"], paragraphs: [["تتحكم المصادقة والأدوار والصلاحيات في الوصول إلى وظائف المنصة، وتشمل صلاحيات لبعض العمليات مثل تصدير البيانات. لا يعني ذلك وجود تدقيق أمني مستقل لنظام الصلاحيات.", "Authentication, roles and permissions control access to platform functions, including permissions for operations such as data export. This does not imply an independent security audit of the permission system."]] },
       { title: ["فصل المؤسسات", "Tenant separation"], paragraphs: [["تستخدم داري عزلًا منطقيًا لبيانات المؤسسات بواسطة معرف المؤسسة داخل النظام متعدد المستأجرين. هذا وصف للفصل المنطقي، وليس ادعاءً بوجود بنية أو تخزين مادي مستقل لكل عميل.", "DarAI uses logical tenant separation through organization identifiers in its multi-tenant system. This describes logical separation, not dedicated physical infrastructure or storage for each customer."]] },
@@ -423,7 +423,7 @@ export const trustContent: Record<TrustKey, TrustContent> = {
     ],
   },
   support: {
-    title: ["الدعم والتواصل", "Support and contact"], description: ["تواصل مع PRIDEA بشأن داري والتكاملات والفوترة والخصوصية.", "Contact PRIDEA about DarAI, integrations, billing and privacy."],
+    title: ["الدعم والتواصل", "Support and contact"], description: ["تواصل مع فريق برايد آيديا للحصول على دعم داري والتكاملات والاشتراكات والفوترة وطلبات الخصوصية والأمان.", "Contact the Pride Idea team for DarAI, integration, subscription, billing, privacy and security support."],
     sections: [
       { title: ["الدعم الفني", "Technical support"], paragraphs: [["اذكر اسم المؤسسة والوظيفة المتأثرة ووقت حدوث المشكلة والخطوات التي سبقتها. أرفق لقطة بعد إخفاء البيانات الشخصية وأسرار الوصول. يمكن استخدام البريد أو الهاتف أو صفحة التواصل، كما تتوفر إجابات عامة في الأسئلة الشائعة.", "Include the organization, affected feature, time of occurrence and preceding steps. Screenshots should hide personal information and access secrets. Use email, phone or the contact page; general answers are also available in the FAQ."]] },
       { title: ["الاشتراك والفوترة", "Subscriptions and billing"], paragraphs: [["للاستفسار عن الاشتراك أو الرسوم، اذكر مرجع العرض أو الاتفاقية إن وجد. تحدد رسوم داري في العرض المعتمد، وقد تختلف طريقة فوترة رسوم Meta بحسب إعداد حساب واتساب.", "For subscription or fee inquiries, include a proposal or agreement reference if available. DarAI fees are defined in the approved proposal, and Meta billing can vary with the WhatsApp account configuration."]] },

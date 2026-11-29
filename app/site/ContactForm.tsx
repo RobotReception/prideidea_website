@@ -30,7 +30,7 @@ export default function ContactForm({ t, recipients }: { t: Dictionary["contactF
       "", t.messageLabel, value("message"),
     ].join("\n");
     setError("");
-    window.location.assign(`${recipient.href}?text=${encodeURIComponent(message)}`);
+    window.open(`${recipient.href}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   }
   return <form className="pi-contact-form" onSubmit={submit} noValidate>
     <div className="pi-contact-form-heading"><span className="pi-contact-form-kicker">{t.formKicker}</span><h2>{t.formTitle}</h2><p>{t.formIntro}</p></div>

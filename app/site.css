@@ -6,11 +6,6 @@
 html { scroll-behavior: smooth; scroll-padding-top: 92px; background: var(--c-bg); }
 body { margin: 0; background: var(--c-bg); color: var(--c-ink); font-family: var(--pi-font); font-size: 16px; line-height: 1.8; text-align: start; }
 body, button, input, select, textarea { font-family: var(--pi-font); }
-@font-face { font-family: "Pride Zarid Slab"; src: url("/fonts/zarid-slab/zarid-regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Pride Zarid Slab"; src: url("/fonts/zarid-slab/zarid-medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Pride Zarid Slab"; src: url("/fonts/zarid-slab/zarid-semibold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Pride Zarid Slab"; src: url("/fonts/zarid-slab/zarid-bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Pride Zarid Slab"; src: url("/fonts/zarid-slab/zarid-black.ttf") format("truetype"); font-weight: 900; font-display: swap; }
 button, input, select, textarea { font-size: inherit; }
 a { color: inherit; text-decoration: none; }
 button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
@@ -250,6 +245,13 @@ html[dir="ltr"] .pi-service-item::after, html[dir="ltr"] .pi-product-item::after
 .pi-footer-main .pi-footer-wordmark { color: var(--c-footer-strong); font-size: 28px; font-weight: 700; }
 .pi-footer-main .pi-footer-motto { color: var(--c-footer-heading); }
 .pi-footer-motto i { padding-inline: 4px; font-style: normal; color: var(--c-footer-muted); }
+.pi-footer-social { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
+.pi-footer-main .pi-footer-social a { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 6px 10px; border: 1px solid var(--c-footer-line); border-radius: 9px; color: var(--c-footer-text); background: #ffffff08; text-decoration: none; transition: color .2s ease, border-color .2s ease, background .2s ease; }
+.pi-footer-main .pi-footer-social a:hover { color: var(--c-footer-strong); border-color: var(--c-footer-heading); background: #ffffff12; text-decoration: none; }
+.pi-footer-social svg { width: 16px; height: 16px; fill: currentColor; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pi-footer-social svg rect, .pi-footer-social svg circle { fill: none; }
+.pi-footer-social svg .pi-social-dot { fill: currentColor; stroke: none; }
+.pi-footer-social span { color: inherit; font-size: 12px; }
 .pi-footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 17px; border-top: 1px solid var(--c-footer-line); color: var(--c-footer-muted); font-size: 13px; }
 .pi-footer-bottom > span:last-child { display: flex; gap: 22px; }
 .pi-whatsapp { position: fixed; z-index: 35; inset-inline-end: 22px; inset-block-end: 20px; display: grid; place-items: center; width: 53px; height: 53px; border: 1px solid var(--c-whatsapp-border); border-radius: 50%; background: var(--c-primary); box-shadow: 0 4px 18px var(--c-whatsapp-shadow); }

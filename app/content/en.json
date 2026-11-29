@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteName": "Pride Idea",
-    "description": "Pride Idea builds enterprise AI in Yemen: Arabic assistants, workflow automation, systems integration and DarAI customer communication software.",
+    "description": "Pride Idea turns organizational challenges into intelligent systems—building digital assistants, automating workflows and connecting systems for faster, more accurate operations.",
     "ogLocale": "en_US",
     "keywords": ["artificial intelligence", "enterprise solutions", "AI", "enterprise", "DarAI", "Pride Idea", "Yemen"]
   },
@@ -44,16 +44,16 @@
     "faqLink": "FAQ",
     "productsTitle": "Products",
     "contactTitle": "Contact us",
-    "location": "Sana'a, Republic of Yemen",
+    "location": "Hadda Street, Al-Kumaim Roundabout, opposite Dubai Games, Sana'a",
     "copyright": "© 2026 Pride Idea Artificial Intelligence Systems. All rights reserved.",
     "privacy": "Privacy policy",
     "terms": "Terms of use"
   },
   "home": {
     "meta": {
-      "title": "Pride Idea | Enterprise AI Solutions in Yemen",
-      "description": "Arabic AI assistants, workflow automation, systems integration and DarAI customer conversations. Enterprise solutions built by Pride Idea in Sana’a, Yemen.",
-      "ogDescription": "Enterprise AI in Yemen: Arabic assistants, automation and DarAI customer communication."
+      "title": "Pride Idea | Enterprise AI & Automation in Yemen",
+      "description": "Pride Idea turns organizational challenges into intelligent systems—building digital assistants, automating workflows and connecting systems for faster, more accurate operations.",
+      "ogDescription": "Enterprise AI and automation designed for Arabic organizations and built in Yemen."
     },
     "hero": {
       "badge": "Pride Idea Artificial Intelligence Systems",
@@ -145,7 +145,9 @@
     "infoText": "We'd be glad to learn about your organization's needs.",
     "infoKicker": "Get in touch",
     "phoneLabel": "Call us",
-    "emailLabel": "Email",
+    "emailLabel": "General inquiries",
+    "salesEmailLabel": "Sales and proposals",
+    "supportEmailLabel": "Support and privacy",
     "locationLabel": "Our location",
     "whatsapp": "WhatsApp"
   },
@@ -179,13 +181,13 @@
     "messageLabel": "Message:"
   },
   "faqPage": {
-    "meta": { "title": "FAQ", "description": "Answers to organizations' questions about Pride Idea's AI solutions.", "ogDescription": "Answers to your questions about Pride Idea's services and products." },
+    "meta": { "title": "Enterprise AI Frequently Asked Questions", "description": "Clear answers about Pride Idea products, enterprise AI, automation, integrations, implementation, support and how organizations can get started.", "ogDescription": "Answers to your questions about Pride Idea's services and products." },
     "eyebrow": "FAQ",
     "title": "Answers to help you decide",
     "cta": { "title": "Have another question?", "button": "Contact us" }
   },
   "industriesPage": {
-    "meta": { "title": "Industries we serve", "description": "Pride Idea solutions for sectors that serve large numbers of customers.", "ogDescription": "Solutions that understand your sector." },
+    "meta": { "title": "Enterprise AI Solutions by Industry", "description": "AI and automation solutions for education, banking, telecom, government, healthcare, commerce and events, designed around each sector's needs.", "ogDescription": "Solutions that understand your sector." },
     "eyebrow": "Industries",
     "title": "Solutions that understand your sector",
     "description": "Every sector has its own challenges, so we match our services and products to what your sector actually needs.",
@@ -193,7 +195,7 @@
     "cta": { "title": "Don't see your sector?", "button": "Tell us what you need" }
   },
   "storiesPage": {
-    "meta": { "title": "Success stories", "description": "Results we are proud of from Pride Idea's enterprise AI solutions.", "ogDescription": "We measure success by what actually changes for our clients." },
+    "meta": { "title": "Enterprise AI Success Stories", "description": "Real operating results from Pride Idea solutions in education and financial services, including unified channels and organized customer conversations.", "ogDescription": "We measure success by what actually changes for our clients." },
     "eyebrow": "Success stories",
     "title": "Success stories backed by operating data",
     "description": "Real deployments showing how our solutions support broader, more organized communication, with figures from operational dashboards.",
@@ -272,10 +274,10 @@
       "slug": "darai",
       "name": "DarAI",
       "localName": "",
-      "pageTitle": "DarAI",
+      "pageTitle": "DarAI Customer Service Platform",
       "symbol": "D",
       "title": "All your customer conversations in one place",
-      "description": "An intelligent Arabic platform for managing customer conversations and service. It brings WhatsApp, Facebook, Instagram and your website into one inbox, and replies, routes and analyzes with AI.",
+      "description": "An Arabic AI platform for customer service that unifies WhatsApp, Facebook, Instagram and website conversations, then replies, routes and analyzes them.",
       "audiences": ["Customer service", "Omnichannel conversations"],
       "problem": ["Customer messages are scattered across many channels, and some get lost.", "Replies are slow, and nobody answers outside working hours.", "It's unclear who owns each conversation or how the team is performing.", "The same questions come up every day."],
       "process": ["The customer sends a message on any channel.", "DarAI understands the request and searches your organization's knowledge.", "It replies instantly, or hands the conversation to the right employee with full context.", "It carries out the required action and logs everything in reports."],
@@ -354,7 +356,7 @@
       "slug": "enterprise-ai",
       "name": "Enterprise AI",
       "title": "Digital assistants that know your organization",
-      "description": "We build intelligent assistants that understand Arabic and local dialects and answer from your organization's own documents, regulations and services, not from general information.",
+      "description": "We build AI assistants that understand Arabic and local dialects and answer from your organization's documents, policies and services.",
       "points": ["Digital assistants for customers and employees.", "Large language model and retrieval-augmented generation (RAG) solutions.", "Intelligent search across documents and files.", "Text extraction from images and documents (OCR).", "Automatic classification of requests and text.", "Analysis of conversations and customer behavior."],
       "process": [],
       "groups": [],

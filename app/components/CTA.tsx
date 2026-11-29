@@ -1,6 +1,7 @@
 "use client";
 
 import { useSite } from "../context/SiteContext";
+import site from "../content/site.json";
 
 export default function CTA() {
   const { t } = useSite();
@@ -23,7 +24,7 @@ export default function CTA() {
           "Connect with our team to understand your needs and design a tailored solution that integrates with your existing systems."
         )}</p>
         <div className="cta-btns">
-          <a className="btn btn-primary btn-lg" href="mailto:info@prideidea.com">
+          <a className="btn btn-primary btn-lg" href={`mailto:${site.emails.sales}`}>
             {t("تواصل معنا", "Contact Us")}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 7 7 17M17 7H8M17 7v9" /></svg>
           </a>

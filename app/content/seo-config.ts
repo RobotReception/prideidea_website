@@ -12,6 +12,10 @@ export function canonicalUrl(path: string, lang: Lang = "ar") {
   return new URL(localizedPath(path, lang), siteOrigin).href;
 }
 
+export function socialImageUrl(lang: Lang = "ar") {
+  return new URL(`/brand/social-card-${lang}.jpg`, siteOrigin).href;
+}
+
 export function languageAlternates(path: string) {
   return { ar: canonicalUrl(path), en: canonicalUrl(path, "en"), "x-default": canonicalUrl(path) };
 }

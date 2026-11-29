@@ -6,6 +6,12 @@ import { PageAtmosphere } from "./PageAtmosphere";
 import { trustLinks } from "../content/trust";
 import { LocalizedLinks } from "./LocalizedLink";
 
+function SocialIcon({ kind }: { kind: string }) {
+  if (kind === "facebook") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-3.3 0-5 2-5 5v2H6v4h3v7h4v-7h3.3l.7-4h-4V9c0-.7.3-1 1-1Z" /></svg>;
+  if (kind === "linkedin") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5V20M5 4.5v.1M10 20v-6.2c0-2.2 1.3-3.8 3.5-3.8s3.5 1.6 3.5 3.8V20M10 11v9" /></svg>;
+  return null;
+}
+
 export async function PageFrame({ children }: { children: React.ReactNode }) {
   const { lang, t } = await getContent();
   return <LocalizedLinks lang={lang}>
@@ -25,7 +31,7 @@ export async function PageFrame({ children }: { children: React.ReactNode }) {
         </div>
         <div><h2>{t.footer.linksTitle}</h2>{t.nav.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}<Link href="/faq">{t.footer.faqLink}</Link></div>
         <div><h2>{t.footer.productsTitle}</h2>{t.products.map((product) => <Link key={product.slug} href={`/products/${product.slug}`}>{product.name}</Link>)}</div>
-        <div><h2>{t.footer.contactTitle}</h2><a href={site.phoneHref} dir="ltr">{site.phone}</a><a href={site.secondaryPhoneHref} dir="ltr">{site.secondaryPhone}</a><a href={`mailto:${site.email}`}>{site.email}</a><span>{t.footer.location}</span><span>{site.handle}</span></div>
+        <div><h2>{t.footer.contactTitle}</h2><a href={site.phoneHref} dir="ltr">{site.phone}</a><a href={site.secondaryPhoneHref} dir="ltr">{site.secondaryPhone}</a><a href={`mailto:${site.emails.info}`}>{site.emails.info}</a><span>{t.footer.location}</span><span>{site.handle}</span><nav className="pi-footer-social" aria-label={lang === "ar" ? "حسابات برايد آيديا الرسمية" : "Official Pride Idea profiles"}>{site.socialLinks.map((social) => <a key={social.key} href={social.url} target="_blank" rel="me noopener noreferrer" aria-label={social.label} title={social.label}><SocialIcon kind={social.key} /><span>{social.label}</span></a>)}</nav></div>
       </div>
       <div className="pi-footer-bottom"><span>{t.footer.copyright}</span><nav className="pi-footer-trust-links" aria-label={lang === "ar" ? "الخصوصية والدعم" : "Privacy and support"}>{trustLinks.map((link) => <Link key={link.key} href={link.href}>{link.label[lang === "ar" ? 0 : 1]}</Link>)}</nav></div>
       </footer>
