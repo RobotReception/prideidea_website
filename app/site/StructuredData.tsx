@@ -1,7 +1,7 @@
 import type { Dictionary } from "../content";
 import type { Lang } from "../content/lang";
 import { pageDetails, publicPaths } from "../content/routes";
-import { canonicalUrl, siteOrigin } from "../content/seo-config";
+import { canonicalUrl, siteOrigin, socialImageUrl } from "../content/seo-config";
 import site from "../content/site.json";
 
 function breadcrumbPaths(path: string) {
@@ -18,20 +18,42 @@ export function StructuredData({ path, t, lang }: { path: string; t: Dictionary;
   const orgId = `${siteOrigin}/#organization`;
   const websiteId = `${siteOrigin}/#website`;
   const pageUrl = canonicalUrl(path, lang);
+  const socialImage = socialImageUrl(lang);
   const organization = {
     "@type": "Organization", "@id": orgId,
     name: lang === "ar" ? "برايد آيديا لأنظمة الذكاء الاصطناعي" : "Pride Idea Artificial Intelligence Systems",
+    legalName: lang === "ar" ? "برايد آيديا لأنظمة الذكاء الاصطناعي" : "Pride Idea Artificial Intelligence Systems",
     alternateName: lang === "ar" ? "PRIDEA" : "برايد آيديا لأنظمة الذكاء الاصطناعي",
     url: siteOrigin,
-    logo: `${siteOrigin}/brand/mark-square.png`,
-    email: site.email,
-    contactPoint: [site.phone, site.secondaryPhone].map((telephone) => ({ "@type": "ContactPoint", contactType: "customer support", telephone, email: site.email })),
-    address: { "@type": "PostalAddress", addressLocality: lang === "ar" ? "صنعاء" : "Sana’a", addressCountry: "YE" },
+    description: t.meta.description,
+    foundingDate: "2024",
+    logo: { "@type": "ImageObject", url: `${siteOrigin}/icons/icon-512.png`, width: 512, height: 512 },
+    image: socialImage,
+    sameAs: site.socialLinks.map(({ url }) => url),
+    email: site.emails.info,
+    contactPoint: [
+      ...[site.phone, site.secondaryPhone].map((telephone) => ({
+        "@type": "ContactPoint", contactType: "customer support", telephone, email: site.emails.support,
+        availableLanguage: ["Arabic", "English"], areaServed: "YE",
+      })),
+      {
+        "@type": "ContactPoint", contactType: "sales", email: site.emails.sales,
+        availableLanguage: ["Arabic", "English"], areaServed: "YE",
+      },
+    ],
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: lang === "ar" ? site.address.streetAr : site.address.streetEn,
+      addressLocality: lang === "ar" ? site.address.cityAr : site.address.cityEn,
+      addressCountry: "YE",
+    },
+    areaServed: { "@type": "Country", name: lang === "ar" ? "اليمن" : "Yemen" },
     identifier: { "@type": "PropertyValue", propertyID: "Commercial registration number", value: "1009422" },
   };
   const website = {
     "@type": "WebSite", "@id": websiteId, url: siteOrigin,
     name: lang === "ar" ? "برايد آيديا" : "Pride Idea",
+    alternateName: ["Pride Idea", "PRIDEA", "برايد آيديا"],
     inLanguage: ["ar", "en"], publisher: { "@id": orgId },
   };
   const type = path === "/about" ? "AboutPage" : path === "/contact" ? "ContactPage" : ["/products", "/services", "/industries", "/success-stories"].includes(path) ? "CollectionPage" : "WebPage";
@@ -39,6 +61,7 @@ export function StructuredData({ path, t, lang }: { path: string; t: Dictionary;
     "@type": type, "@id": `${pageUrl}#webpage`, url: pageUrl,
     name: details.title, description: details.description,
     inLanguage: lang, isPartOf: { "@id": websiteId }, about: { "@id": orgId },
+    primaryImageOfPage: { "@type": "ImageObject", url: socialImage, width: 1200, height: 630 },
   };
   const graph: Record<string, unknown>[] = [organization, website, webpage];
 
@@ -75,6 +98,13 @@ export function StructuredData({ path, t, lang }: { path: string; t: Dictionary;
       })),
     });
   }
+  if (path === "/faq") graph.push({
+    "@type": "FAQPage", "@id": `${pageUrl}#faq`, url: pageUrl, inLanguage: lang,
+    mainEntity: t.faq.map((item) => ({
+      "@type": "Question", name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  });
 
   // Never allow content to terminate the JSON script element.
   const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");

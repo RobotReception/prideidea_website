@@ -5,7 +5,25 @@
   "secondaryPhone": "+967 773 989 264",
   "secondaryPhoneHref": "tel:+967773989264",
   "secondaryWhatsappHref": "https://wa.me/967773989264",
-  "email": "pridea2025@gmail.com",
+  "emails": {
+    "info": "info@prideidea.com",
+    "sales": "sales@prideidea.com",
+    "support": "support@prideidea.com",
+    "noReply": "no-reply@prideidea.com"
+  },
+  "address": {
+    "streetAr": "شارع حدة، جولة الكميم، أمام دبي للألعاب",
+    "streetEn": "Hadda Street, Al-Kumaim Roundabout, opposite Dubai Games",
+    "cityAr": "صنعاء",
+    "cityEn": "Sana'a",
+    "formattedAr": "شارع حدة، جولة الكميم، أمام دبي للألعاب، صنعاء",
+    "formattedEn": "Hadda Street, Al-Kumaim Roundabout, opposite Dubai Games, Sana'a"
+  },
   "handle": "pridea2025",
-  "siteUrl": "https://prideidea.com"
+  "socialLinks": [
+    { "key": "facebook", "label": "Facebook", "url": "https://www.facebook.com/pridea2025" },
+    { "key": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/company/pridea2025/" }
+  ],
+  "siteUrl": "https://prideidea.com",
+  "lastModified": "2026-10-09T21:54:52.000Z"
 }

@@ -53,8 +53,11 @@ export function SiteHeader({ t, lang }: { t: HeaderText; lang: Lang }) {
   return <header className="pi-header" ref={headerRef}>
     <div className="pi-header-inner">
       <Link href="/" className="pi-brand" aria-label={t.ui.homeAria}>
-        <img className="pi-brand-light" src="/brand/lockup.png" alt={t.ui.logoAlt} width="310" height="110" />
-        <img className="pi-brand-dark" src="/brand/lockup-light.png" alt="" width="310" height="110" />
+        {/* These tiny transparent brand files are already optimized and theme-switched in CSS. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="pi-brand-light" src="/brand/lockup.png" alt={t.ui.logoAlt} width="625" height="334" fetchPriority="high" decoding="async" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="pi-brand-dark" src="/brand/lockup-light.png" alt="" width="625" height="334" fetchPriority="high" decoding="async" />
       </Link>
       <div className="pi-header-tools">
         <button className="pi-menu-toggle" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="pi-navigation" aria-label={open ? t.ui.closeMenu : t.ui.openMenu}>
